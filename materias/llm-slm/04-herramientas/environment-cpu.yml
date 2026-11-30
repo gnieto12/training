@@ -1,0 +1,18 @@
+name: formacion-llm
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cpu
+    - torch
+    - numpy
+    - matplotlib
+    - pytest
+    - jupyterlab
+    - tiktoken
+    - transformers
+    - datasets
+    - accelerate
+    - sentencepiece
+    - sentence-transformers

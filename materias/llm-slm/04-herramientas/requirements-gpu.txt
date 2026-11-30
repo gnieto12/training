@@ -1,0 +1,11 @@
+# Instalar antes torch con la versión de CUDA del clúster (ver pytorch.org, selector de instalación)
+transformers
+datasets
+accelerate
+peft
+trl
+bitsandbytes
+sentencepiece
+tiktoken
+evaluate
+wandb

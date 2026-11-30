@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# C / embebido
+*.o
+*.elf
+*.hex
+*.map
+*.bin
+build/
+test_bits
+05-ejercicios/**/a.out
+
+# ML / DRL: modelos, checkpoints y logs (no se versionan)
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+checkpoints/
+runs/
+wandb/
+mlruns/
+
+# Datos y capturas (pueden contener información sensible)
+*.pcap
+*.pcapng
+datos-privados/
+.env
+*.env
+
+# Empaquetado de la skill
+dist/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

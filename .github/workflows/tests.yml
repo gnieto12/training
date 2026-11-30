@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  estructura:
+    name: Estructura de las materias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/validar_materias.py
+
+  embebido:
+    name: Software embebido (C)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/probar_soluciones.sh embebido
+
+  python:
+    name: ${{ matrix.materia }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - materia: llm
+            deps: "pytest numpy && pip install torch --index-url https://download.pytorch.org/whl/cpu"
+          - materia: drl
+            deps: "pytest numpy"
+          - materia: scada
+            deps: "pytest pymodbus==3.16.2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install ${{ matrix.deps }}
+      - run: bash scripts/probar_soluciones.sh ${{ matrix.materia }}

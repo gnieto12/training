@@ -1,0 +1,7 @@
+numpy
+pytest
+gymnasium
+cleanrl
+rliable
+matplotlib
+tensorboard
